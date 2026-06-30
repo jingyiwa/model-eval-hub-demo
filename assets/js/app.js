@@ -137,7 +137,7 @@ views['/leaderboard'] = () => {
     html: `<div class="page fade-in">
       ${pageHead('Dynamic Leaderboard', 'Aggregated ranking across the managed benchmark repository.',
         `<a href="#/comparator" class="btn btn-primary"><span class="material-symbols-outlined text-[18px]">compare</span>Compare two models</a>`)}
-      ${noteBanner('the Nano Banana rows use real aggregates from verification.csv (all output produced by Nano Banana Pro; runs are mapped across the version line to illustrate progression). Competitor rows (<b>placeholder</b>) and all latency/TTFT figures are illustrative.')}
+      ${noteBanner('the Nano Banana rows use real aggregates from verification.csv (all output produced by <b>Nano Banana Pro</b>; runs are mapped across the version line to illustrate progression). The version identities, competitor rows (<b>placeholder</b>), and all latency/TTFT figures are illustrative.')}
       <div class="flex flex-wrap items-center gap-3 mb-4">
         <select class="sel"><option>${esc(bm.name)}</option>${H.BENCHMARKS.slice(1).map((b) => `<option disabled>${esc(b.name)} (no runs yet)</option>`).join('')}</select>
         <div class="seg"><button class="on">All models</button><button>Internal only</button><button>Competitors</button></div>
@@ -281,7 +281,7 @@ views['/comparator'] = () => {
   return {
     html: `<div class="page fade-in">
       ${pageHead('Interactive LLM Comparator', 'Sample-level, side-by-side outputs across the Nano Banana version line.', '')}
-      ${noteBanner('all real benchmark output was produced by <b>Nano Banana Pro</b>; its timestamped runs are mapped across the Nano Banana version line to demonstrate version comparison — product &amp; pose <b>scores are real</b> (from verification.csv) and each panel shows its actual source run. Competitor results are placeholders, shown on the Leaderboard.')}
+      ${noteBanner('all real benchmark output was produced by <b>Nano Banana Pro</b>; its timestamped runs are mapped across the Nano Banana version line to demonstrate version comparison — product &amp; pose <b>scores are real</b> (from verification.csv) and each panel shows its actual source run. The version identities are illustrative, and competitor results are placeholders shown on the Leaderboard.')}
       <div class="card card-pad mb-5">
         <div class="grid md:grid-cols-4 gap-3 items-end">
           <div><label class="text-xs text-subink">Benchmark scene</label><select id="cmpCase" class="sel w-full mt-1">${H.CASES.map((x) => `<option value="${x.id}" ${x.id === cmp.caseId ? 'selected' : ''}>${esc(x.name)} — ${esc(x.label)}</option>`).join('')}</select></div>
@@ -335,19 +335,45 @@ views['/comparator'] = () => {
 };
 
 /* ---------- Version Progression ------------------------------------------- */
+let progModelId = 'nano-banana-pro';
+let progMetric = 'avg';
 views['/progression'] = () => {
   const mPro = H.modelById('nano-banana-pro'), m2 = H.modelById('nano-banana-2');
   const sPro = H.modelStats('nano-banana-pro'), s2 = H.modelStats('nano-banana-2');
   const dProd = (sPro.product - s2.product).toFixed(1);
   const dTtft = (m2.ttft - mPro.ttft).toFixed(1);
+
+  const runModels = H.modelsWithRuns();
+  if (!runModels.find((m) => m.id === progModelId)) progModelId = runModels[0].id;
+  const tlModel = H.modelById(progModelId);
+  const runs = H.modelRuns(progModelId);
+  const tlOpt = runModels.map((m) => `<option value="${m.id}" ${m.id === progModelId ? 'selected' : ''}>${esc(m.name)}</option>`).join('');
+
+  const METRICS = [
+    { key: 'avg', label: 'Average metric (/10)', val: (r) => +((r.product + r.pose + r.accept / 10) / 3).toFixed(2) },
+    { key: 'product', label: 'Product fidelity (/10)', val: (r) => r.product },
+    { key: 'pose', label: 'Pose preservation (/10)', val: (r) => r.pose },
+    { key: 'accept', label: 'Acceptance %', val: (r) => r.accept },
+    { key: 'latency', label: 'Latency (s)', val: () => tlModel.latency },
+  ];
+  if (!METRICS.find((x) => x.key === progMetric)) progMetric = METRICS[0].key;
+  const metric = METRICS.find((x) => x.key === progMetric);
+  const metricOpt = METRICS.map((x) => `<option value="${x.key}" ${x.key === progMetric ? 'selected' : ''}>${esc(x.label)}</option>`).join('');
+
   return {
     html: `<div class="page fade-in">
       ${pageHead('Version Progression Tracking', 'Performance shifts between sequential model versions on the active benchmark.', '')}
-      ${noteBanner('the version framing maps two real run groups to <b>${esc(m2.name)} → ${esc(mPro.name)}</b> to demonstrate progression tracking. Deltas are computed from real verification scores; latency figures are illustrative.')}
+      ${noteBanner(`all real benchmark output was produced by <b>${esc(mPro.name)}</b>; the version mapping <b>${esc(m2.name)} → ${esc(mPro.name)}</b> is a mock framing of its timestamped runs to demonstrate progression tracking. Deltas and run-timeline scores are real (from verification.csv); the version identities and latency figures are illustrative.`)}
       <div class="card card-pad mb-6 flex flex-wrap items-center gap-4">
-        <span class="tag tag-purple">${esc(m2.name)}</span>
+        <div class="flex flex-col gap-1">
+          <span class="tag tag-purple self-start">${esc(m2.name)}</span>
+          <span class="text-[11px] text-subink font-mono">${esc(H.runDateRange(m2.id))}</span>
+        </div>
         <span class="material-symbols-outlined text-subink">arrow_forward</span>
-        <span class="tag">${esc(mPro.name)}</span>
+        <div class="flex flex-col gap-1">
+          <span class="tag self-start">${esc(mPro.name)}</span>
+          <span class="text-[11px] text-subink font-mono">${esc(H.runDateRange(mPro.id))}</span>
+        </div>
         <div class="ml-auto flex flex-wrap gap-3">
           <span class="chip chip-good">+${dProd} product fidelity</span>
           <span class="chip chip-good">+${sPro.accept - s2.accept} pts acceptance</span>
@@ -364,6 +390,26 @@ views['/progression'] = () => {
         ${statCard('thumb_up', sPro.accept + '%', 'Acceptance rate', '+' + (sPro.accept - s2.accept) + ' pts')}
         ${statCard('bolt', mPro.ttft + 's', 'Time to first token', dTtft + 's faster')}
       </div>
+
+      <div class="card card-pad mt-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+          <div>
+            <h3 class="font-medium">Run timeline</h3>
+            <div class="text-sm text-subink mt-1">Selected metric for one model across its timestamped benchmark runs, oldest → newest.</div>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <div>
+              <label class="text-xs text-subink">Model</label>
+              <select id="progModel" class="sel mt-1">${tlOpt}</select>
+            </div>
+            <div>
+              <label class="text-xs text-subink">Metric</label>
+              <select id="progMetric" class="sel mt-1">${metricOpt}</select>
+            </div>
+          </div>
+        </div>
+        <div style="height:280px"><canvas id="progTimeline"></canvas></div>
+      </div>
     </div>`,
     mount() {
       C.line('progLine', ['Product fidelity', 'Pose preservation', 'Acceptance %÷10'], [
@@ -374,6 +420,11 @@ views['/progression'] = () => {
         { label: m2.name, color: m2.color, data: [s2.product, s2.pose, s2.accept / 10, 6.5, 7.2] },
         { label: mPro.name, color: mPro.color, data: [sPro.product, sPro.pose, sPro.accept / 10, 8.4, 8.9] },
       ]);
+      C.line('progTimeline', runs.map((r) => H.fmtTs(r.ts)), [
+        { label: metric.label, color: tlModel.color, data: runs.map(metric.val) },
+      ]);
+      $('#progModel').onchange = (e) => { progModelId = e.target.value; render(); };
+      $('#progMetric').onchange = (e) => { progMetric = e.target.value; render(); };
     },
   };
 };
@@ -428,6 +479,7 @@ views['/metrics'] = () => {
   return {
     html: `<div class="page fade-in">
       ${pageHead('Metrics Engine', 'Three tiers, generated automatically for every evaluated sample.', '')}
+      ${noteBanner('all real scores come from verification.csv (produced by <b>Nano Banana Pro</b>); the Nano Banana version line is a mock mapping of its timestamped runs, and latency / TTFT figures are illustrative.')}
       <div class="grid lg:grid-cols-3 gap-6 mb-6">
         <div class="card card-pad">
           <span class="tag tag-gray mb-2 inline-block">Tier 1</span>
@@ -496,6 +548,7 @@ views['/feedback'] = () => {
     html: `<div class="page fade-in">
       ${pageHead('Model Feedback Hub', 'Community-reported model quality issues, auto-summarized & tagged by the platform LLM.',
         `<button id="fbNew" class="btn btn-primary"><span class="material-symbols-outlined text-[18px]">add</span>Report an issue</button>`)}
+      ${noteBanner('these reports are illustrative sample content; the Nano Banana version line referenced below is a mock mapping of real <b>Nano Banana Pro</b> runs.')}
       <div class="grid lg:grid-cols-[1fr_280px] gap-6">
         <div class="space-y-4">${POSTS.map(card).join('')}</div>
         <div>

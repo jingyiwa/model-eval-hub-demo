@@ -253,7 +253,55 @@ const getCase = (id) => CASES.find((c) => c.id === id);
 const runByModel = (c, modelId) => c.runs.find((r) => r.model === modelId);
 const modelsForCase = (c) => [...new Set(c.runs.map((r) => r.model))].map(modelById);
 
+/* ---- timestamp / per-run helpers ----------------------------------------- */
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// 'YYYYMMDD_HHMMSS' -> 'May 8, 16:55' (no Date object — avoids timezone drift).
+function fmtTs(ts) {
+  const m = /^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})$/.exec(ts || '');
+  if (!m) return ts;
+  const [, , mo, d, h, mi] = m;
+  return `${MONTHS[+mo - 1]} ${+d}, ${h}:${mi}`;
+}
+
+// aggregate one run's frames into per-timestamp scores (mirrors modelStats shape).
+function runStats(run) {
+  const f = run.frames;
+  return {
+    n: f.length,
+    product: +avg(f.map((x) => x.ps)).toFixed(1),
+    pose: +avg(f.map((x) => x.qs)).toFixed(1),
+    accept: pct(f.map((x) => x.pa)),
+    poseAccept: pct(f.map((x) => x.qa)),
+  };
+}
+
+// every run for a model across all cases, with per-run stats, sorted by ts asc
+// (lexical sort is chronological for the YYYYMMDD_HHMMSS format).
+function modelRuns(modelId) {
+  return CASES.flatMap((c) => c.runs
+    .filter((r) => r.model === modelId)
+    .map((r) => ({ ts: r.ts, caseId: c.id, caseName: c.name, ...runStats(r) })))
+    .sort((a, b) => a.ts.localeCompare(b.ts));
+}
+
+// models that actually have real runs in CASES (excludes placeholder competitors).
+const modelsWithRuns = () => [...new Set(CASES.flatMap((c) => c.runs.map((r) => r.model)))].map(modelById);
+
+// earliest→latest run date for a model, e.g. 'May 8' / 'May 6–8' / 'May 6 – Jun 2'.
+function runDateRange(modelId) {
+  const runs = modelRuns(modelId);
+  if (!runs.length) return '';
+  const parse = (ts) => { const m = /^(\d{4})(\d{2})(\d{2})/.exec(ts); return m ? { mo: +m[2], d: +m[3] } : null; };
+  const a = parse(runs[0].ts), b = parse(runs[runs.length - 1].ts);
+  if (!a || !b) return '';
+  if (a.mo === b.mo && a.d === b.d) return `${MONTHS[a.mo - 1]} ${a.d}`;
+  if (a.mo === b.mo) return `${MONTHS[a.mo - 1]} ${a.d}–${b.d}`;
+  return `${MONTHS[a.mo - 1]} ${a.d} – ${MONTHS[b.mo - 1]} ${b.d}`;
+}
+
 window.HUB = {
   BENCH, img, PKEYS, QKEYS, MODELS, modelById, BENCHMARKS, CASES, VROWS,
   modelStats, leaderboard, getCase, runByModel, modelsForCase, avg, pct,
+  fmtTs, runStats, modelRuns, modelsWithRuns, runDateRange,
 };
