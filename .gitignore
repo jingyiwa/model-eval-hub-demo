@@ -1,0 +1,9 @@
+# Internal — do not commit or publish the draft PRD
+PRD_ Model Eval Hub.pdf
+
+# Build output (assembled by the Pages workflow)
+_site/
+
+# OS / editor junk
+.DS_Store
+*.log

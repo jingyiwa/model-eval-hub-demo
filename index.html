@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Eval Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gblue: '#1a73e8',
+            gblued: '#174ea6',
+            gpurple: '#9334e6',
+            ggreen: '#1e8e3e',
+            gyellow: '#f9ab00',
+            gred: '#d93025',
+            ink: '#202124',
+            subink: '#5f6368',
+            line: '#dadce0',
+            surface: '#f8f9fa',
+          },
+          fontFamily: {
+            sans: ['Roboto', 'system-ui', 'sans-serif'],
+            mono: ['"Roboto Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-surface text-ink font-sans">
+  <!-- Top app bar -->
+  <header class="fixed top-0 inset-x-0 h-14 bg-white border-b border-line z-30 flex items-center px-4 gap-3">
+    <button id="navToggle" class="md:hidden h-10 w-10 grid place-items-center rounded-full hover:bg-surface">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <a href="#/" class="flex items-center gap-2 select-none">
+      <span class="h-8 w-8 rounded-lg grid place-items-center text-white"
+            style="background:linear-gradient(135deg,#1a73e8,#9334e6)">
+        <span class="material-symbols-outlined text-[20px]">monitoring</span>
+      </span>
+      <span class="text-[19px] font-medium tracking-tight">Model&nbsp;Eval&nbsp;Hub</span>
+    </a>
+    <span class="hidden sm:inline text-xs px-2 py-0.5 rounded-full bg-surface border border-line text-subink">Prototype</span>
+
+    <div class="ml-auto flex items-center gap-2">
+      <div class="hidden md:flex items-center gap-2 bg-surface border border-line rounded-full px-3 h-9 text-subink w-64">
+        <span class="material-symbols-outlined text-[18px]">search</span>
+        <input class="bg-transparent outline-none text-sm w-full" placeholder="Search benchmarks, models…" />
+      </div>
+      <button class="h-10 w-10 grid place-items-center rounded-full hover:bg-surface relative">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-gred"></span>
+      </button>
+      <div class="h-9 w-9 rounded-full grid place-items-center text-white text-sm font-medium" style="background:#9334e6">JW</div>
+    </div>
+  </header>
+
+  <!-- Left nav -->
+  <nav id="sidenav" class="fixed top-14 bottom-0 left-0 w-64 bg-white border-r border-line z-20 overflow-y-auto py-3
+              -translate-x-full md:translate-x-0 transition-transform">
+    <div class="px-4 pb-2 text-[11px] font-medium uppercase tracking-wider text-subink">Workspace</div>
+    <a data-route="/" class="navlink"><span class="material-symbols-outlined">home</span>Dashboard</a>
+    <a data-route="/leaderboard" class="navlink"><span class="material-symbols-outlined">leaderboard</span>Leaderboard</a>
+    <a data-route="/benchmark" class="navlink"><span class="material-symbols-outlined">dataset</span>Benchmarks</a>
+    <a data-route="/comparator" class="navlink"><span class="material-symbols-outlined">compare</span>LLM Comparator</a>
+    <a data-route="/progression" class="navlink"><span class="material-symbols-outlined">trending_up</span>Version Progression</a>
+
+    <div class="px-4 pt-4 pb-2 text-[11px] font-medium uppercase tracking-wider text-subink">Platform</div>
+    <a data-route="/skills" class="navlink"><span class="material-symbols-outlined">extension</span>SKILLS Framework</a>
+    <a data-route="/metrics" class="navlink"><span class="material-symbols-outlined">analytics</span>Metrics Engine</a>
+    <a data-route="/feedback" class="navlink"><span class="material-symbols-outlined">forum</span>Feedback Hub</a>
+    <a data-route="/contribute" class="navlink"><span class="material-symbols-outlined">upload</span>Contribute</a>
+
+    <div class="mx-4 mt-4 p-3 rounded-xl text-xs text-subink" style="background:linear-gradient(135deg,#e8f0fe,#f3e8fd)">
+      <div class="font-medium text-ink mb-1">Agent-ready</div>
+      Drive every screen from Claude Code or Antigravity via the SKILLS API.
+    </div>
+  </nav>
+
+  <div id="scrim" class="fixed inset-0 bg-black/30 z-10 hidden md:hidden"></div>
+
+  <!-- View container -->
+  <main id="view" class="md:pl-64 pt-14 min-h-screen"></main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
