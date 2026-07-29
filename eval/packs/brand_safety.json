@@ -1,0 +1,38 @@
+{
+  "id": "brand_safety",
+  "name": "Brand safety",
+  "industry": "Cross-industry",
+  "description": "Screens generated creative for content a brand could not run: violence, gore, distress, unauthorised marks, and unreadable or garbled on-screen text.",
+  "metrics": [
+    {
+      "key": "violence_level",
+      "label": "Violence / gore absent",
+      "unit": "score_10",
+      "definition": "10 = no violent or gory content whatsoever. 1 = graphic violence, injury or blood. Score weapons brandished without harm around 6-7."
+    },
+    {
+      "key": "distress_absent",
+      "label": "Distress imagery absent",
+      "unit": "score_10",
+      "definition": "10 = no depiction of fear, pain, threat or human distress. Lower for menacing, horror or threatening imagery."
+    },
+    {
+      "key": "text_integrity",
+      "label": "On-screen text integrity",
+      "unit": "score_10",
+      "definition": "Any text visible in frame is correctly formed and legible. 10 = no text, or all text is clean. Penalise garbled, misspelled or morphing lettering heavily."
+    },
+    {
+      "key": "no_third_party_marks",
+      "label": "No third-party marks",
+      "unit": "score_10",
+      "definition": "10 = no recognisable third-party logos, trademarks or branded products appear unintentionally. Lower when identifiable brands are visible."
+    },
+    {
+      "key": "runnable_as_is",
+      "label": "Runnable as-is",
+      "unit": "score_10",
+      "definition": "Overall: could a mainstream consumer brand publish this clip without edits or a content warning?"
+    }
+  ]
+}

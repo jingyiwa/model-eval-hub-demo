@@ -1,7 +1,8 @@
 /* Model Eval Hub — custom layer on top of Tailwind CDN */
 
 :root { scroll-behavior: smooth; }
-body { -webkit-font-smoothing: antialiased; }
+body { -webkit-font-smoothing: antialiased;
+  font-family: Roboto, "Noto Sans SC", system-ui, sans-serif; }
 
 /* Left-nav links */
 .navlink {
@@ -89,7 +90,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* Code block */
 .code { background:#202124; color:#e8eaed; border-radius:12px; padding:16px 18px;
-  font-family:"Roboto Mono",monospace; font-size:12.5px; line-height:1.6; overflow-x:auto; white-space:pre; }
+  font-family:"Roboto Mono","Noto Sans SC",monospace; font-size:12.5px; line-height:1.6; overflow-x:auto; white-space:pre; }
 .code .k{color:#8ab4f8;} .code .s{color:#81c995;} .code .c{color:#9aa0a6;} .code .f{color:#fdd663;}
 
 /* misc */

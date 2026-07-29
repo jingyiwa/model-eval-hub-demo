@@ -1,0 +1,40 @@
+{
+  "id": "product_replacement",
+  "name": "E-commerce · Product replacement",
+  "industry": "Retail / E-commerce",
+  "description": "For campaigns that swap a target product into existing creative. Measures whether the product reads clearly, stays on screen, and survives motion without deforming.",
+  "assumption": "Product image = input image #1. Disambiguating which input image is the product requires a second prompt-screen round-trip, which is not implemented in this demo.",
+  "applies_note": "Cluster C carries no e-commerce product imagery. This pack is scored against the object being introduced or replaced in each prompt (e.g. the screaming chicken in C-p3) as an object-replacement analogue.",
+  "metrics": [
+    {
+      "key": "object_on_screen",
+      "label": "Target object on-screen time",
+      "unit": "percent",
+      "definition": "Percentage of the clip's duration in which the introduced or replaced object is visible in frame."
+    },
+    {
+      "key": "object_identity",
+      "label": "Object identity stability",
+      "unit": "score_10",
+      "definition": "Does the object keep a consistent shape, colour and identity across all frames, or does it morph, drift or change into something else?"
+    },
+    {
+      "key": "object_legibility",
+      "label": "Object legibility",
+      "unit": "score_10",
+      "definition": "Is the object rendered sharply and large enough that a viewer could recognise and identify it? Penalise blur, occlusion and unreadable surface detail."
+    },
+    {
+      "key": "object_deformation",
+      "label": "Deformation under motion",
+      "unit": "score_10",
+      "definition": "Does the object hold rigid structure while moving or being handled? 10 = perfectly rigid and coherent, 1 = melts or warps continuously."
+    },
+    {
+      "key": "scene_preserved",
+      "label": "Surrounding scene intact",
+      "unit": "score_10",
+      "definition": "Is everything other than the replaced object left visually coherent and undamaged by the replacement?"
+    }
+  ]
+}

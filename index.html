@@ -6,7 +6,9 @@
   <title>Model Eval Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Noto Sans SC carries the CJK glyphs Roboto lacks; half the v2 prompts are Chinese
+       and render as tofu boxes on machines without a system CJK font. -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -26,8 +28,8 @@
             surface: '#f8f9fa',
           },
           fontFamily: {
-            sans: ['Roboto', 'system-ui', 'sans-serif'],
-            mono: ['"Roboto Mono"', 'monospace'],
+            sans: ['Roboto', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            mono: ['"Roboto Mono"', '"Noto Sans SC"', 'monospace'],
           },
         },
       },
@@ -74,6 +76,10 @@
     <a data-route="/comparator" class="navlink"><span class="material-symbols-outlined">compare</span>LLM Comparator</a>
     <a data-route="/progression" class="navlink"><span class="material-symbols-outlined">trending_up</span>Version Progression</a>
 
+    <div class="px-4 pt-4 pb-2 text-[11px] font-medium uppercase tracking-wider text-subink">Video Eval · v2</div>
+    <a data-route="/eval/leaderboard?usecase=C" class="navlink"><span class="material-symbols-outlined">movie_filter</span>Eval Leaderboard</a>
+    <a data-route="/promptset/C" class="navlink"><span class="material-symbols-outlined">folder_open</span>Prompt Set C</a>
+
     <div class="px-4 pt-4 pb-2 text-[11px] font-medium uppercase tracking-wider text-subink">Platform</div>
     <a data-route="/skills" class="navlink"><span class="material-symbols-outlined">extension</span>SKILLS Framework</a>
     <a data-route="/metrics" class="navlink"><span class="material-symbols-outlined">analytics</span>Metrics Engine</a>
@@ -93,6 +99,8 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/charts.js"></script>
+  <script src="assets/js/data_v2.js"></script>
+  <script src="assets/js/views_v2.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

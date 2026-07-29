@@ -25,6 +25,26 @@
     });
   }
 
+  /* Multi-series bars. `bar` above takes a single dataset; this one groups several
+   * so criteria can be compared per item rather than one chart per criterion. */
+  function groupedBar(id, labels, datasets, max = 100) {
+    mk(id, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: datasets.map((d) => ({
+          label: d.label, data: d.data, backgroundColor: d.color,
+          borderRadius: 4, maxBarThickness: 18,
+        })),
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } },
+        scales: { y: { beginAtZero: true, max, grid: { color: '#f1f3f4' } }, x: { grid: { display: false } } },
+      },
+    });
+  }
+
   function line(id, labels, datasets) {
     mk(id, {
       type: 'line',
@@ -56,6 +76,10 @@
       },
       options: {
         responsive: true, maintainAspectRatio: false,
+        /* Point labels are drawn outside the plot area and Chart.js does not
+         * reserve room for them, so a long one ("Video quality") is clipped by the
+         * canvas edge. Reserve the gutter explicitly. */
+        layout: { padding: { left: 24, right: 24 } },
         plugins: { legend: { position: 'bottom' } },
         scales: { r: { suggestedMin: 0, suggestedMax: 10, grid: { color: '#e8eaed' }, angleLines: { color: '#e8eaed' }, pointLabels: { font: { size: 11 } } } },
       },
@@ -70,5 +94,5 @@
     });
   }
 
-  window.CHARTS = { bar, line, radar, doughnut };
+  window.CHARTS = { bar, groupedBar, line, radar, doughnut };
 })();

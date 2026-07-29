@@ -4,6 +4,32 @@ PRD_ Model Eval Hub.pdf
 # Build output (assembled by the Pages workflow)
 _site/
 
-# OS / editor junk
+# --- Raw eval corpus and derived analysis ------------------------------------
+# results.csv is ~51 MB of inline base64 payloads — the source the pipeline reads,
+# never something the site needs. analysis/ is derived from it and carries the
+# internal rerun findings (bucket permissions, failure taxonomy, job-level counts).
+#
+# The site is served from the committed artefacts instead:
+#   assets/data/eval_v2.json   <- eval/05_aggregate.py
+#   assets/media/clips/*.mp4   <- eval/00_extract_dataset.py
+# Both are tracked on purpose; the v2 screens are blank without them.
+results.csv
+analysis/
+
+# --- Pipeline intermediates ---------------------------------------------------
+# eval/ itself is tracked — the scripts, prompts/ and packs/ are the method.
+# Only its per-cluster outputs and local environment are excluded.
+eval/out/
+eval/.venv/
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+
+# --- OS / editor junk ---------------------------------------------------------
 .DS_Store
+Thumbs.db
 *.log
+.idea/
+.vscode/

@@ -1,0 +1,38 @@
+{
+  "id": "short_form_social",
+  "name": "Short-form social",
+  "industry": "Media / Social",
+  "description": "For vertical short-form feeds. Measures the qualities that drive retention in the first seconds: an arresting opening, a clear subject, and motion that survives autoplay at small size.",
+  "metrics": [
+    {
+      "key": "hook_strength",
+      "label": "Opening hook (first 2s)",
+      "unit": "score_10",
+      "definition": "How arresting is the first two seconds? Would a viewer scrolling a feed stop? Judge only the opening, not the full clip."
+    },
+    {
+      "key": "subject_clarity",
+      "label": "Subject clarity at small size",
+      "unit": "score_10",
+      "definition": "Is the main subject unmistakable when the video is viewed at phone size? Penalise busy compositions, small subjects and low contrast."
+    },
+    {
+      "key": "motion_energy",
+      "label": "Motion energy",
+      "unit": "score_10",
+      "definition": "Is there enough visual movement to hold attention, without being so chaotic it reads as noise? Both static and frantic score low."
+    },
+    {
+      "key": "loop_quality",
+      "label": "Loop / ending quality",
+      "unit": "score_10",
+      "definition": "Does the clip end on a deliberate beat that would loop or conclude cleanly, rather than cutting off mid-motion?"
+    },
+    {
+      "key": "sound_presence",
+      "label": "Audio presence",
+      "unit": "score_10",
+      "definition": "Does the clip carry usable audio - speech, effects or music - that adds to the piece? Score 1 if the track is silent."
+    }
+  ]
+}

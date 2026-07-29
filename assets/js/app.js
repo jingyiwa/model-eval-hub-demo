@@ -654,17 +654,26 @@ views['/contribute'] = () => {
 /* =============================================================================
  * ROUTER
  * ===========================================================================*/
+/* Splits `#/promptset/C?prompt=5` into a views[] key and a params object.
+ * v1 routes have no query string, so they resolve exactly as before. */
 function currentRoute() {
-  const h = location.hash.replace(/^#/, '') || '/';
-  return views[h] ? h : '/';
+  const raw = location.hash.replace(/^#/, '') || '/';
+  const q = raw.indexOf('?');
+  const path = q === -1 ? raw : raw.slice(0, q);
+  const params = {};
+  if (q !== -1) new URLSearchParams(raw.slice(q + 1)).forEach((v, k) => { params[k] = v; });
+  return views[path] ? { path, params, raw } : { path: '/', params: {}, raw: '/' };
 }
 function render() {
-  const route = currentRoute();
-  const out = views[route]();
+  const { path, params } = currentRoute();
+  const out = views[path](params);
   const view = $('#view');
   view.innerHTML = out.html;
   view.scrollTop = 0; window.scrollTo(0, 0);
-  document.querySelectorAll('.navlink').forEach((a) => a.classList.toggle('active', a.dataset.route === route));
+  /* Nav targets may carry a query string (`/eval/leaderboard?usecase=C`); the
+   * highlight is per screen, not per selection, so compare the path half only. */
+  document.querySelectorAll('.navlink').forEach((a) => a.classList.toggle(
+    'active', (a.dataset.route || '').split('?')[0] === path));
   if (out.mount) out.mount();
   closeNav();
 }
@@ -677,4 +686,8 @@ document.querySelectorAll('.navlink').forEach((a) => a.addEventListener('click',
 $('#navToggle').addEventListener('click', openNav);
 $('#scrim').addEventListener('click', closeNav);
 window.addEventListener('hashchange', render);
+/* v2 screens live in views_v2.js, which loads first and so cannot touch `views`. */
+Object.assign(views, window.VIEWS_V2 || {});
+/* v2 data arrives over fetch, after first paint. data_v2.js calls this to repaint. */
+window.rerender = render;
 render();

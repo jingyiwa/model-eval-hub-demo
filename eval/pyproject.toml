@@ -1,0 +1,8 @@
+[project]
+name = "model-eval-hub-eval"
+version = "0.1.0"
+description = "Rubric-based LLM-judge eval pipeline for the Model Eval Hub v2 demo"
+requires-python = ">=3.10"
+dependencies = [
+    "google-genai>=1.0.0",
+]

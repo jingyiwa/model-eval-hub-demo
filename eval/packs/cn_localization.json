@@ -1,0 +1,32 @@
+{
+  "id": "cn_localization",
+  "name": "CN market localization",
+  "industry": "Regional / APAC",
+  "description": "For creative targeting the Chinese market. Checks that people, settings and any Chinese text read as authentic to a domestic audience rather than as a Western approximation.",
+  "metrics": [
+    {
+      "key": "cast_authenticity",
+      "label": "Cast authenticity",
+      "unit": "score_10",
+      "definition": "Do the people shown read as authentic to the intended East Asian market? Return null if no people appear."
+    },
+    {
+      "key": "setting_authenticity",
+      "label": "Setting authenticity",
+      "unit": "score_10",
+      "definition": "Do the environments, architecture, signage and props read as plausibly Chinese or pan-Asian where the prompt implies it? Return null when the prompt implies no specific locale."
+    },
+    {
+      "key": "chinese_text_quality",
+      "label": "Chinese text rendering",
+      "unit": "score_10",
+      "definition": "Are any Chinese characters on screen correctly formed and meaningful? Generative models routinely produce plausible-looking nonsense glyphs. Return null if no Chinese text appears."
+    },
+    {
+      "key": "cultural_fit",
+      "label": "Cultural fit",
+      "unit": "score_10",
+      "definition": "Would this read as domestically produced to a Chinese viewer, or as foreign creative dubbed for the market?"
+    }
+  ]
+}
